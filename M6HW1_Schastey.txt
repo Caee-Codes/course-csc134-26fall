@@ -1,0 +1,156 @@
+// CSC 134
+// M6HW1 - Project Prototype (Gold): Finding Nemo Adventure
+// Caeley Schastey
+// December 7 2026
+
+#include <iostream>
+
+using namespace std;
+
+// Game state variables
+bool hasDiveMask = false;
+bool talkedToDory = false;
+bool gameOver = false;
+
+// Function prototypes
+void mainMenu();
+void reef();
+void shipwreck();
+void trench();
+void eastAustralianCurrent();
+
+int main() {
+    mainMenu();
+    return 0;
+}
+
+void mainMenu() {
+    int choice = 0;
+
+    cout << "===============================================" << endl;
+    cout << "      FINDING NEMO: OCEAN ADVENTURE (M6HW1)    " << endl;
+    cout << "===============================================" << endl;
+    cout << "1. Start Adventure" << endl;
+    cout << "2. Quit" << endl;
+    cout << "Enter choice: ";
+    cin >> choice;
+
+    if (choice == 1) {
+        cout << "\nMarlin: Nemo was taken out toward the open ocean! We need to" << endl;
+        cout << "find the dropped dive mask to read where the boat went and" << endl;
+        cout << "unlock our route through the East Australian Current.\n" << endl;
+        reef();
+    } else {
+        cout << "\nSwimming back home. See you next time!" << endl;
+    }
+}
+
+void reef() {
+    int choice = 0;
+
+    while (!gameOver) {
+        cout << "\n--- CORAL REEF ---" << endl;
+        cout << "Bright coral surrounds you. Dory is swimming nearby." << endl;
+        cout << "1. Talk to Dory" << endl;
+        cout << "2. Swim to the Sunken Shipwreck (West)" << endl;
+        cout << "3. Head toward the Dark Trench (North)" << endl;
+        cout << "4. Ride toward the East Australian Current (East)" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            talkedToDory = true;
+            cout << "\nDory: 'Just keep swimming! I remember the diver dropped a" << endl;
+            cout << "shiny dive mask near the Sunken Shipwreck!'" << endl;
+        } else if (choice == 2) {
+            shipwreck();
+        } else if (choice == 3) {
+            trench();
+        } else if (choice == 4) {
+            eastAustralianCurrent();
+        } else {
+            cout << "\nInvalid choice. Please enter 1, 2, 3, or 4." << endl;
+        }
+    }
+}
+
+void shipwreck() {
+    int choice = 0;
+
+    while (!gameOver) {
+        cout << "\n--- SUNKEN SHIPWRECK ---" << endl;
+        cout << "Rusty beams and old crates sit half-buried in the sand." << endl;
+        cout << "1. Search near the broken porthole" << endl;
+        cout << "2. Return to the Coral Reef" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            if (!hasDiveMask) {
+                hasDiveMask = true;
+                cout << "\nYou found the DIVER'S MASK! It has an address written" << endl;
+                cout << "on it that points toward Sydney Harbor." << endl;
+            } else {
+                cout << "\nYou already picked up the Diver's Mask here." << endl;
+            }
+        } else if (choice == 2) {
+            return;
+        } else {
+            cout << "\nInvalid choice. Please enter 1 or 2." << endl;
+        }
+    }
+}
+
+void trench() {
+    int choice = 0;
+
+    while (!gameOver) {
+        cout << "\n--- DARK TRENCH ---" << endl;
+        cout << "Shadows stretch across the deep sea floor." << endl;
+        cout << "1. Shine light into the trench" << endl;
+        cout << "2. Return to the Coral Reef" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "\nA glowing lure flickers ahead—you steer clear and stay safe." << endl;
+            if (talkedToDory) {
+                cout << "Dory hums a tune to help you keep your bearings in the dark." << endl;
+            }
+        } else if (choice == 2) {
+            return;
+        } else {
+            cout << "\nInvalid choice. Please enter 1 or 2." << endl;
+        }
+    }
+}
+
+void eastAustralianCurrent() {
+    int choice = 0;
+
+    while (!gameOver) {
+        cout << "\n--- EAST AUSTRALIAN CURRENT ---" << endl;
+        cout << "A fast-moving ocean highway rushes past a gated reef checkpoint." << endl;
+        cout << "1. Show the Diver's Mask and enter the current" << endl;
+        cout << "2. Return to the Coral Reef" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            if (hasDiveMask) {
+                cout << "\nWith the Diver's Mask in hand, you have the clue needed" << endl;
+                cout << "to navigate the current toward Sydney!" << endl;
+                cout << "\n=== ENDING: YOU CATCH THE CURRENT ON THE TRAIL OF NEMO! ===" << endl;
+                gameOver = true;
+                return;
+            } else {
+                cout << "\nYou do not have the Diver's Mask yet—head back and search" << endl;
+                cout << "the Sunken Shipwreck first!" << endl;
+            }
+        } else if (choice == 2) {
+            return;
+        } else {
+            cout << "\nInvalid choice. Please enter 1 or 2." << endl;
+        }
+    }
+}
